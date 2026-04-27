@@ -1,0 +1,26 @@
+TP subconsultas
+1. select * from clientes where id_provincia=(select id from provincias
+where nombre=’Buenos Aires’);
+2. select * from productos where precio>(select avg(precio) from
+productos);
+3. select * from clientes where id in(select id_cliente from compras where
+id_producto=5);
+4. select * from provincias where poblacion>(select avg(población) from
+provincias);
+5. select * from productos where precio=(select precio from productos
+where nombre=’Birome Azul’);
+6. select * from ciudades where id_provincia=(select id from provincias
+where nombre=’Buenos Aires’);
+7. select * from clientes where id not in(select id_cliente from compras);
+8. select * from clientes where apellido=(select apellido from clientes group
+by apellido order by count(*) desc limit 1);
+9. select * from clientes where id_ciudad = (select id_ciudad from clientes
+where nombre=’Juan’ and apellido=’Perez’);
+10.select * from productos where stock < (select avg(stock) from productos);
+11. select * from ciudades where población > (select población from
+ciudades where nombre= ‘Rosario’);
+12.select * from clientes where id in(select id_cliente from compras);
+13.select * from productos where id not in(select id_producto from
+compras);
+14.select from provincias where id_region =(select id from regiones where
+nombre= ‘Pampa’);
